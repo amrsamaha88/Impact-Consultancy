@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Our Services</h1>
+    </div>
+</section>
+
+<section class="services-section">
+    <div class="container">
+        <div class="service-card">
+            <h2>Business Consultancy</h2>
+            <p>We provide tailored consultancy services that support growth, transformation, and operational efficiency.</p>
+            <ul>
+                <li>Strategic Planning & Execution</li>
+                <li>Market Entry & Expansion Strategy</li>
+                <li>Organizational Development</li>
+                <li>Financial Advisory & Feasibility Studies</li>
+                <li>Policy and Regulatory Advisory</li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <h2>Risk Assessment & Mitigation</h2>
+            <p>We help clients identify, assess, and manage risk across all dimensions of their operations.</p>
+            <ul>
+                <li>Enterprise Risk Management (ERM)</li>
+                <li>Operational & Financial Risk Analysis</li>
+                <li>Compliance & Regulatory Risk</li>
+                <li>Crisis Management Planning</li>
+                <li>ESG & Sustainability Risk</li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <h2>Insurance Brokerage</h2>
+            <p>Our licensed insurance brokerage arm ensures clients are protected with suitable and cost-effective insurance solutions.</p>
+            <ul>
+                <li>Corporate & Industrial Insurance Solutions</li>
+                <li>Risk Transfer Strategies</li>
+                <li>Claims Management & Advisory</li>
+                <li>Employee Benefits Programs</li>
+                <li>Reinsurance Placement</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

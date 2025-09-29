@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Our Partners</h1>
+    </div>
+</section>
+
+<section class="partners-section">
+    <div class="container">
+        <div class="partners-grid">
+            <div class="partner-item">AMER GROUP</div>
+            <div class="partner-item">TMG</div>
+            <div class="partner-item">NAGA HOMME</div>
+            <div class="partner-item">FARM PRUITS</div>
+            <div class="partner-item">ALCATE!</div>
+            <div class="partner-item">TRUEVAL Australia Cookware</div>
+            <div class="partner-item">ZENOUKI COUNTY FOR LIFE GROUP</div>
+            <div class="partner-item">INTEGRATED TEAMING OUT & TRADING CO.</div>
+            <div class="partner-item">ZETA PHARMA</div>
+            <div class="partner-item">Stainless Cookware</div>
+            <div class="partner-item">PICK ALBATROS HOTELS</div>
+            <div class="partner-item">L'OPCHEF</div>
+            <div class="partner-item">Kempinski</div>
+            <div class="partner-item">MERIDIEN</div>
+            <div class="partner-item">MISR HATCHERY</div>
+            <div class="partner-item">STEIGENBERGER</div>
+            <div class="partner-item">FOUR SEASONS</div>
+            <div class="partner-item">MARRIOTT MENA HOUSE CAIRO</div>
+            <!-- Add more partners as needed -->
+        </div>
+    </div>
+</section>
+{% endblock %}

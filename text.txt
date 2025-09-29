@@ -1,0 +1,11 @@
+impact_website/
+├── app.py
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── about.html
+│   ├── services.html
+│   ├── partners.html
+│   └── contact.html
+└── static/
+    └── style.css

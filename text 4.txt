@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>impact</h1>
+        <h2>BUSINESS CONSULTANT</h2>
+        <p>Driving growth through strategic advisory, risk management, and sustainable business solutions</p>
+        <a href="/services" class="cta-button">Our Services</a>
+    </div>
+</section>
+
+<section class="values-section">
+    <div class="container">
+        <h2>Our Values</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <h3>INTEGRITY</h3>
+                <p>We operate with honesty, transparency, and the highest ethical standards.</p>
+            </div>
+            <div class="value-card">
+                <h3>EXCELLENCE</h3>
+                <p>Committed to delivering outstanding results in every aspect of our work.</p>
+            </div>
+            <div class="value-card">
+                <h3>ACCOUNTABILITY</h3>
+                <p>We take ownership of our actions and deliver on our promises.</p>
+            </div>
+            <div class="value-card">
+                <h3>CLIENT-CENTRICITY</h3>
+                <p>Our clients are at the heart of everything we do.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
