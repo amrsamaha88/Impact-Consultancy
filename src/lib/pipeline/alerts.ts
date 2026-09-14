@@ -1,7 +1,5 @@
 import { prisma } from "@/lib/db";
 import type { AlertPriority } from "@prisma/client";
-import type { NewsItemWithSource } from "./analyze";
-import type { AnalyzeEventResult } from "@/lib/ai/schemas";
 
 const PRIORITY_ORDER: AlertPriority[] = ["LOW", "MEDIUM", "HIGH", "CRITICAL"];
 
@@ -22,11 +20,10 @@ function meetsMinPriority(priority: AlertPriority, min: AlertPriority): boolean 
 /// resolved company/person/industry/country links.
 export async function evaluateAlertsForEvent(params: {
   intelligenceEventId: string;
-  cluster: NewsItemWithSource[];
-  analysis: AnalyzeEventResult;
+  egyptImpactScore: number;
 }): Promise<number> {
-  const { intelligenceEventId, analysis } = params;
-  const priority = priorityFromScore(analysis.scores.egyptImpactScore);
+  const { intelligenceEventId, egyptImpactScore } = params;
+  const priority = priorityFromScore(egyptImpactScore);
 
   const event = await prisma.intelligenceEvent.findUnique({
     where: { id: intelligenceEventId },

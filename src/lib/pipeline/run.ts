@@ -96,8 +96,7 @@ export async function runPipeline(options: RunPipelineOptions = {}): Promise<Pip
         summary.eventsPublished++;
         summary.alertsDelivered += await evaluateAlertsForEvent({
           intelligenceEventId,
-          cluster,
-          analysis: outcome.result,
+          egyptImpactScore: outcome.result.scores.egyptImpactScore,
         });
       } else {
         summary.eventsQueuedForReview++;
