@@ -162,7 +162,7 @@ export async function publishEvent(params: PublishParams): Promise<{ intelligenc
         opportunityScore: analysis.scores.opportunityScore,
         riskScore: analysis.scores.riskScore,
         confidence: analysis.scores.confidence,
-        methodology: "impact-intelligence-pipeline-v1",
+        methodology: "sila-intelligence-pipeline-v1",
       },
     });
 

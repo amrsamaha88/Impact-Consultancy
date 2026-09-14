@@ -22,7 +22,7 @@ const CSP = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  // Impact Intelligence is designed to be embedded into the existing
+  // SILA Intelligence is designed to be embedded into the existing
   // company website (as /intelligence or a subdomain) — see
   // DEPLOYMENT.md. We intentionally do not set X-Frame-Options/DENY so a
   // same-origin (or explicitly trusted) parent site can frame it.

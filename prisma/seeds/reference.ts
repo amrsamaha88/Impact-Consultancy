@@ -79,6 +79,11 @@ export const INDUSTRIES: Array<{
   { slug: "sovereign-investment", name: "Sovereign Wealth & Investment" },
 ];
 
+/// SILA Intelligence is free for every account, with full enterprise-grade
+/// access — there is no metered or gated tier. PRO/EXECUTIVE/ENTERPRISE are
+/// kept as inactive rows (isActive: false, set below in seedReferenceData)
+/// so the Plan/Subscription/Stripe schema and checkout code stay intact and
+/// dormant rather than deleted, in case a paid tier is reintroduced later.
 export const PLANS: Array<{
   code: "FREE" | "PRO" | "EXECUTIVE" | "ENTERPRISE";
   name: string;
@@ -87,19 +92,26 @@ export const PLANS: Array<{
   priceAnnualUsd: number | null;
   features: string[];
   sortOrder: number;
+  isActive: boolean;
 }> = [
   {
     code: "FREE",
     name: "Free",
-    description: "The daily Egypt brief and headline intelligence feed.",
+    description: "Full enterprise-grade Egypt intelligence — free for every account, no limits.",
     priceMonthlyUsd: 0,
     priceAnnualUsd: 0,
     features: [
       "Daily Egypt Business Brief email",
-      "Public intelligence feed (delayed)",
-      "1 watchlist item",
+      "Full personalized intelligence feed, unfiltered",
+      "Ask Impact AI, unlimited questions",
+      "Unlimited watchlist & alerts",
+      "Opportunities & risk radar",
+      "Custom research reports",
+      "Priority critical alerts",
+      "Companies, people & government-institution tracking",
     ],
     sortOrder: 0,
+    isActive: true,
   },
   {
     code: "PRO",
@@ -114,6 +126,7 @@ export const PLANS: Array<{
       "Opportunities & risk radar",
     ],
     sortOrder: 1,
+    isActive: false,
   },
   {
     code: "EXECUTIVE",
@@ -128,6 +141,7 @@ export const PLANS: Array<{
       "Ask Impact AI (unlimited)",
     ],
     sortOrder: 2,
+    isActive: false,
   },
   {
     code: "ENTERPRISE",
@@ -142,6 +156,7 @@ export const PLANS: Array<{
       "Dedicated account manager",
     ],
     sortOrder: 3,
+    isActive: false,
   },
 ];
 
@@ -181,6 +196,7 @@ export async function seedReferenceData(prisma: PrismaClient) {
         priceAnnualUsd: p.priceAnnualUsd,
         features: p.features,
         sortOrder: p.sortOrder,
+        isActive: p.isActive,
       },
       update: {
         name: p.name,
@@ -189,6 +205,7 @@ export async function seedReferenceData(prisma: PrismaClient) {
         priceAnnualUsd: p.priceAnnualUsd,
         features: p.features,
         sortOrder: p.sortOrder,
+        isActive: p.isActive,
       },
     });
   }

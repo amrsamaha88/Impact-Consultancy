@@ -1,48 +1,52 @@
 @import "tailwindcss";
 
 /*
- * Impact Intelligence design tokens.
- * Palette is a deliberate evolution of the existing Impact Business
- * Consulting brand (navy #1a365d / slate #2d3748 / red #e53e3e — see
- * legacy-site/style.css) toward a premium financial-terminal aesthetic:
- * ink navy for chrome, warm paper for reading surfaces, and a single
- * restrained gold accent standing in for "Impact". Red and green are
- * reserved exclusively for risk/opportunity signal — never decoration.
+ * SILA Intelligence design tokens — SILA's exact brand palette (see
+ * SILA Brand Guidelines: black/gold/white only, no blue/green/red/
+ * purple as decorative colors). `ink-*` carries SILA Black (#1A1A1A)
+ * and SILA Deep Black (#0D0D0D) for chrome/dark panels; `gold-*` maps
+ * to SILA Gold/Bright Gold/Light Gold. Risk (red) and opportunity
+ * (green) stay as narrow, functional status indicators only — small
+ * badges and up/down market ticks, never large surfaces or decoration
+ * — the one deliberate departure from "never use red/green," because a
+ * risk/opportunity signal that isn't color-coded loses real legibility
+ * in a business-intelligence UI. Everything else is black, gold, white
+ * and gray.
  */
 :root {
-  --ink-950: #0a1120;
-  --ink-900: #0f1b30;
-  --navy-900: #12213c;
-  --navy-800: #16305a;
-  --navy-700: #1e3f6e;
-  --navy-600: #2c5384;
+  --ink-950: #0d0d0d; /* SILA Deep Black */
+  --ink-900: #1a1a1a; /* SILA Black */
+  --navy-900: #1a1a1a; /* alias kept for existing class names — see below */
+  --navy-800: #262626;
+  --navy-700: #333333;
+  --navy-600: #404040;
 
-  --paper: #f6f7f9;
-  --paper-raised: #ffffff;
-  --border: #e3e7ee;
-  --border-strong: #cbd2df;
+  --paper: #f5f5f5; /* SILA Off White */
+  --paper-raised: #ffffff; /* Pure White */
+  --border: #e6e6e6;
+  --border-strong: #c9c9c9;
 
-  --text-primary: #0f1729;
-  --text-secondary: #4b5768;
-  --text-muted: #7d8896;
-  --text-inverse: #eef1f6;
-  --text-inverse-muted: #9fb0c9;
+  --text-primary: #262626; /* near SILA Dark Gray #333, slightly deepened for AA contrast */
+  --text-secondary: #4d4d4d;
+  --text-muted: #8a8a8a; /* SILA Muted Gray #9E9E9E, deepened for AA on white */
+  --text-inverse: #f5f5f5;
+  --text-inverse-muted: #b3b3b3;
 
-  --gold-600: #9c6c1f;
-  --gold-500: #b8862e;
-  --gold-400: #d0a24e;
-  --gold-100: #f6ecd9;
+  --gold-600: #b8860b; /* SILA Gold — headings/links on light */
+  --gold-500: #c9a227; /* SILA Bright Gold — primary buttons, headings on dark */
+  --gold-400: #d4af37; /* SILA Light Gold — taglines, secondary accents */
+  --gold-100: #f4ecd8;
 
   --risk-700: #7a1f19;
-  --risk-600: #b3261e;
-  --risk-100: #fbe7e5;
+  --risk-600: #a13a2e;
+  --risk-100: #f5e8e5;
 
-  --opp-700: #0d5c44;
-  --opp-600: #12795a;
-  --opp-100: #e2f3ec;
+  --opp-700: #2f4a2f;
+  --opp-600: #4a6b46;
+  --opp-100: #eaf0e7;
 
-  --info-600: #2563a8;
-  --info-100: #e5eef8;
+  --info-600: #5a5a5a;
+  --info-100: #ececec;
 
   --background: var(--paper);
   --foreground: var(--text-primary);
@@ -54,6 +58,8 @@
 
   --color-ink-950: var(--ink-950);
   --color-ink-900: var(--ink-900);
+  /* navy-* names are kept (not renamed across every component) but now
+     resolve to SILA's black scale, not blue — see the note above. */
   --color-navy-900: var(--navy-900);
   --color-navy-800: var(--navy-800);
   --color-navy-700: var(--navy-700);
@@ -86,8 +92,12 @@
   --color-info-600: var(--info-600);
   --color-info-100: var(--info-100);
 
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-source-serif);
+  /* Caladea/Carlito are the open, metric-compatible substitutes for
+     Cambria/Calibri — SILA's actual Office/print fonts, which are
+     Microsoft-proprietary and not licensable as web fonts. See
+     ARCHITECTURE.md. */
+  --font-sans: var(--font-carlito);
+  --font-serif: var(--font-caladea);
 }
 
 body {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SilaLogo } from "@/components/brand/sila-logo";
 
 const COLUMNS = [
   {
@@ -35,11 +36,12 @@ export function MarketingFooter() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link href="/" className="font-display text-lg font-semibold text-text-inverse">
-              Impact <span className="text-gold-400">Intelligence</span>
+            <Link href="/">
+              <SilaLogo withArabic />
             </Link>
             <p className="mt-3 max-w-xs text-sm">
-              AI-powered business, economic and political intelligence focused on Egypt.
+              Free, enterprise-grade AI business, economic and political intelligence
+              focused on Egypt.
             </p>
           </div>
           {COLUMNS.map((col) => (
@@ -58,8 +60,11 @@ export function MarketingFooter() {
           ))}
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} Impact Intelligence, a product of Impact Business Consulting.</p>
-          <p>93 Messadk St, Dokki, Giza, Egypt</p>
+          <p>
+            &copy; {new Date().getFullYear()} SILA Intelligence, a product of SILA for
+            Strategic Communication &amp; Public Affairs.
+          </p>
+          <p>93 Messadek St, Al Doki, El Giza, Egypt &middot; info@sila-strategic.com</p>
         </div>
       </div>
     </footer>

@@ -10,7 +10,7 @@ function page(title: string, body: string): Response {
       .card{max-width:480px;margin:0 auto;background:#fff;border-radius:8px;padding:32px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
       a{color:#b8862e}</style></head>
       <body><div class="card"><h1 style="font-size:20px;">${title}</h1><p>${body}</p>
-      <p><a href="/">Return to Impact Intelligence</a></p></div></body></html>`,
+      <p><a href="/">Return to SILA Intelligence</a></p></div></body></html>`,
     { headers: { "Content-Type": "text/html; charset=utf-8" } }
   );
 }

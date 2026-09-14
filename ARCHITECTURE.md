@@ -18,7 +18,7 @@
 This repo was greenfield at the start of this build — the only prior
 content was a static marketing site for "Impact Business Consulting"
 (preserved under `legacy-site/`), whose brand palette and company facts
-informed Impact Intelligence's design system and footer copy.
+informed SILA Intelligence's design system and footer copy.
 
 ## App structure
 

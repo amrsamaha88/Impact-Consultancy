@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Carlito, Caladea } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// SILA's actual brand fonts (Cambria/Calibri) are Microsoft-proprietary
+// and can't be licensed as web fonts. Carlito and Caladea are Google's
+// open-source, metric-compatible substitutes for Calibri and Cambria
+// respectively (the same pairing LibreOffice uses) — closest legally
+// clean match to the real SILA typography. See ARCHITECTURE.md.
+const carlito = Carlito({
+  variable: "--font-carlito",
   subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
+const caladea = Caladea({
+  variable: "--font-caladea",
   subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
-  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -20,24 +26,25 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
   ),
   title: {
-    default: "Impact Intelligence — Egypt Business & Political Intelligence",
-    template: "%s | Impact Intelligence",
+    default: "SILA Intelligence — Egypt Business & Political Intelligence",
+    template: "%s | SILA Intelligence",
   },
   description:
-    "AI-powered business, economic and political intelligence focused on Egypt. Know what happened, understand why it matters, see what's coming next.",
+    "Free, enterprise-grade AI business, economic and political intelligence focused on Egypt, from SILA for Strategic Communication & Public Affairs. Know what happened, understand why it matters, see what's coming next.",
   keywords: [
     "Egypt business intelligence",
     "Egypt economy",
     "Egypt investment",
     "Egypt markets",
     "Egypt political risk",
+    "SILA",
   ],
   openGraph: {
     type: "website",
-    siteName: "Impact Intelligence",
-    title: "Impact Intelligence — Egypt Business & Political Intelligence",
+    siteName: "SILA Intelligence",
+    title: "SILA Intelligence — Egypt Business & Political Intelligence",
     description:
-      "AI-powered business, economic and political intelligence focused on Egypt.",
+      "Free, enterprise-grade AI business, economic and political intelligence focused on Egypt, from SILA for Strategic Communication & Public Affairs.",
   },
   robots: { index: true, follow: true },
 };
@@ -47,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${sourceSerif.variable} h-full antialiased`}
+      className={`${carlito.variable} ${caladea.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-paper text-text-primary">
         {children}

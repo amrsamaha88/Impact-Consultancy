@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getOptionalUser } from "@/lib/auth/guards";
 import { ButtonLink } from "@/components/ui/button";
+import { SilaLogo } from "@/components/brand/sila-logo";
 
 const NAV = [
   { href: "/egypt-business-intelligence", label: "Egypt Intelligence" },
@@ -15,8 +16,8 @@ export async function MarketingHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-950/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-display text-lg font-semibold text-text-inverse">
-          Impact <span className="text-gold-400">Intelligence</span>
+        <Link href="/">
+          <SilaLogo />
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {NAV.map((item) => (

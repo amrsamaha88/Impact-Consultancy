@@ -21,6 +21,7 @@ import {
   Settings,
 } from "lucide-react";
 import type { ComponentType } from "react";
+import { SilaLogo } from "@/components/brand/sila-logo";
 
 const ICONS: Record<string, ComponentType<{ className?: string }>> = {
   "/dashboard": LayoutDashboard,
@@ -45,8 +46,8 @@ export function DashboardSidebar({ isAdmin }: { isAdmin: boolean }) {
   return (
     <aside className="hidden w-60 shrink-0 flex-col border-r border-white/10 bg-ink-950 text-text-inverse lg:flex">
       <div className="flex h-16 items-center gap-2 border-b border-white/10 px-5">
-        <Link href="/" className="font-display text-lg font-semibold">
-          Impact <span className="text-gold-400">Intelligence</span>
+        <Link href="/">
+          <SilaLogo />
         </Link>
       </div>
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4 scrollbar-thin">

@@ -18,7 +18,7 @@ export default async function GovernmentPage() {
     <div>
       <PageHeader
         title="Government"
-        subtitle="Presidency, cabinet, ministries, regulators and the institutions Impact Intelligence monitors."
+        subtitle="Presidency, cabinet, ministries, regulators and the institutions SILA Intelligence monitors."
       />
       <div className="mx-auto grid max-w-6xl gap-6 p-4 sm:p-6 lg:grid-cols-3">
         <div className="space-y-3 lg:col-span-2">

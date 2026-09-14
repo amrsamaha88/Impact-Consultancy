@@ -60,23 +60,17 @@ export default async function SettingsPage() {
             <CardTitle>Subscription</CardTitle>
           </CardHeader>
           <CardContent>
-            {subscription ? (
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-text-primary">{subscription.plan.name}</p>
-                  <Badge tone={subscription.status === "ACTIVE" ? "opportunity" : "neutral"}>
-                    {subscription.status}
-                  </Badge>
-                </div>
-                <ButtonLink href="/pricing" variant="secondary" size="sm">
-                  Change plan
-                </ButtonLink>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-text-primary">
+                  {subscription?.plan.name ?? "Free"} — full enterprise-grade access
+                </p>
+                <Badge tone="opportunity">Active, no cost</Badge>
               </div>
-            ) : (
-              <ButtonLink href="/pricing" size="sm">
-                Choose a plan
+              <ButtonLink href="/pricing" variant="secondary" size="sm">
+                What&apos;s included
               </ButtonLink>
-            )}
+            </div>
           </CardContent>
         </Card>
 

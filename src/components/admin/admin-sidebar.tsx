@@ -13,6 +13,7 @@ import {
   Activity,
   ArrowLeft,
 } from "lucide-react";
+import { SilaLogo } from "@/components/brand/sila-logo";
 
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
@@ -29,9 +30,7 @@ export function AdminSidebar() {
   return (
     <aside className="hidden w-60 shrink-0 flex-col border-r border-white/10 bg-ink-950 text-text-inverse lg:flex">
       <div className="flex h-16 items-center gap-2 border-b border-white/10 px-5">
-        <span className="font-display text-lg font-semibold">
-          Impact <span className="text-gold-400">Admin</span>
-        </span>
+        <SilaLogo product="Admin" />
       </div>
       <nav className="flex-1 space-y-0.5 px-3 py-4">
         {NAV.map((item) => {

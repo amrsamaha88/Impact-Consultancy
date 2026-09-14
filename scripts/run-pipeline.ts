@@ -3,7 +3,7 @@ import { prisma } from "../src/lib/db";
 import { runPipeline } from "../src/lib/pipeline/run";
 
 async function main() {
-  console.log("Running Impact Intelligence pipeline...\n");
+  console.log("Running SILA Intelligence pipeline...\n");
   const summary = await runPipeline({ actorLabel: "cli" });
   console.log(JSON.stringify(summary, null, 2));
 }

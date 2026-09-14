@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Impact Intelligence — Egypt Business & Political Intelligence",
+  title: "SILA Intelligence — Egypt Business & Political Intelligence",
   description:
     "Know what happened. Understand why it matters. See what's coming next. AI-powered business, economic and political intelligence focused on Egypt.",
 };
@@ -85,7 +85,7 @@ export default async function HomePage() {
               Not a news feed. A briefing.
             </h2>
             <p className="mt-3 text-text-secondary">
-              For every important development, Impact Intelligence doesn&apos;t stop at what
+              For every important development, SILA Intelligence doesn&apos;t stop at what
               happened — it works through the questions a business owner actually asks next.
             </p>
           </div>
@@ -229,7 +229,8 @@ export default async function HomePage() {
             Get your Egypt Business Intelligence Brief
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-text-inverse-muted">
-            Free to start. Personalized to your role, sectors and countries from day one.
+            Completely free, full enterprise-grade access. Personalized to your role, sectors
+            and countries from day one — nothing held back behind a paywall.
           </p>
           <div className="mt-8 flex justify-center gap-3">
             <ButtonLink href="/register" size="lg">
@@ -239,7 +240,7 @@ export default async function HomePage() {
               href="/pricing"
               className="flex items-center text-sm font-medium text-text-inverse-muted hover:text-text-inverse"
             >
-              See pricing →
+              What&apos;s included →
             </Link>
           </div>
         </div>

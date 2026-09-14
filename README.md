@@ -1,4 +1,4 @@
-# Impact Intelligence
+# SILA Intelligence
 
 > Know what happened. Understand why it matters. See what's coming next.
 
@@ -52,7 +52,7 @@ npm run db:seed      # reference data (countries/industries/plans) + an
                       # admin account + a labeled demo intelligence dataset
 ```
 
-The seed prints the admin login (default `admin@impact-intelligence.local`
+The seed prints the admin login (default `admin@sila-strategic.com`
 / `ChangeMe123!` unless you set `ADMIN_EMAIL`/`ADMIN_PASSWORD` — see
 ENVIRONMENT_VARIABLES.md). **Change that password before deploying anywhere
 real.**
@@ -121,4 +121,4 @@ versus fully wired.
 
 ## License
 
-Proprietary — Impact Intelligence, a product of Impact Business Consulting.
+Proprietary — SILA Intelligence, a product of SILA for Strategic Communication & Public Affairs.

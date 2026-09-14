@@ -3,7 +3,7 @@ import type { SessionUser } from "@/lib/auth/session";
 import { getPersonalizedFeed, type FeedEvent } from "@/lib/intelligence/feed";
 import { formatDate } from "@/lib/utils";
 
-/// Builds the "Impact Intelligence — Egypt Business Brief" email (§14).
+/// Builds the "SILA Intelligence — Egypt Business Brief" email (§14).
 /// Used both by the actual email send (lib/email/send.ts) and by the
 /// in-app Reports page "generate now" action — one template, one code
 /// path, so what you see in Reports is exactly what goes out by email.
@@ -19,22 +19,22 @@ function section(title: string, events: FeedEvent[]): string {
     .map(
       (e) => `
       <tr>
-        <td style="padding:14px 0;border-bottom:1px solid #e3e7ee;">
-          <div style="font-size:12px;color:#7d8896;margin-bottom:4px;">
+        <td style="padding:14px 0;border-bottom:1px solid #e6e6e6;">
+          <div style="font-size:12px;color:#8a8a8a;margin-bottom:4px;">
             ${formatDate(e.eventDate)}${e.primaryIndustry ? " · " + escapeHtml(e.primaryIndustry.name) : ""}
           </div>
-          <div style="font-size:16px;font-weight:600;color:#0f1729;margin-bottom:4px;">
+          <div style="font-size:16px;font-weight:600;color:#262626;margin-bottom:4px;">
             ${escapeHtml(e.headline)}
           </div>
-          ${e.dek ? `<div style="font-size:14px;color:#4b5768;margin-bottom:6px;">${escapeHtml(e.dek)}</div>` : ""}
+          ${e.dek ? `<div style="font-size:14px;color:#4d4d4d;margin-bottom:6px;">${escapeHtml(e.dek)}</div>` : ""}
           ${
             e.bottomLine
-              ? `<div style="font-size:14px;color:#0f1729;font-weight:500;">${escapeHtml(e.bottomLine)}</div>`
+              ? `<div style="font-size:14px;color:#262626;font-weight:500;">${escapeHtml(e.bottomLine)}</div>`
               : ""
           }
           ${
             e.impactScore
-              ? `<div style="font-size:12px;color:#b8862e;margin-top:6px;">Egypt Impact Score: ${e.impactScore.egyptImpactScore}/10</div>`
+              ? `<div style="font-size:12px;color:#b8860b;margin-top:6px;">Egypt Impact Score: ${e.impactScore.egyptImpactScore}/10</div>`
               : ""
           }
         </td>
@@ -43,7 +43,7 @@ function section(title: string, events: FeedEvent[]): string {
     .join("");
 
   return `
-    <tr><td style="padding:24px 0 8px;font-size:13px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#b8862e;">${title}</td></tr>
+    <tr><td style="padding:24px 0 8px;font-size:13px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#b8860b;">${title}</td></tr>
     ${rows}
   `;
 }
@@ -73,19 +73,19 @@ export async function buildDailyBrief(user: SessionUser): Promise<DailyBriefResu
 
   const html = `<!doctype html>
 <html>
-  <body style="margin:0;padding:0;background:#f6f7f9;font-family:Georgia,'Times New Roman',serif;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f7f9;padding:32px 0;">
+  <body style="margin:0;padding:0;background:#f5f5f5;font-family:Cambria,Georgia,'Times New Roman',serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f5;padding:32px 0;">
       <tr>
         <td align="center">
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;">
             <tr>
-              <td style="background:#0a1120;padding:28px 32px;">
-                <div style="font-size:20px;font-weight:700;color:#ffffff;">Impact <span style="color:#d0a24e;">Intelligence</span></div>
-                <div style="font-size:13px;color:#9fb0c9;margin-top:4px;">Egypt Business Brief — ${formatDate(new Date())}</div>
+              <td style="background:#0d0d0d;padding:28px 32px;">
+                <div style="font-size:20px;font-weight:700;color:#c9a227;">SILA <span style="color:#ffffff;font-weight:400;">Intelligence</span></div>
+                <div style="font-size:13px;color:#b3b3b3;margin-top:4px;">Egypt Business Brief — ${formatDate(new Date())}</div>
               </td>
             </tr>
             <tr>
-              <td style="padding:24px 32px 8px;font-size:15px;color:#0f1729;">
+              <td style="padding:24px 32px 8px;font-size:15px;color:#262626;">
                 Good morning, ${escapeHtml(name)}. Here's what matters for Egypt today.
               </td>
             </tr>
@@ -101,9 +101,9 @@ export async function buildDailyBrief(user: SessionUser): Promise<DailyBriefResu
               </td>
             </tr>
             <tr>
-              <td style="background:#f6f7f9;padding:20px 32px;font-size:12px;color:#7d8896;">
-                You're receiving this because you're subscribed to the Impact Intelligence daily brief.
-                <a href="${unsubscribeUrl}" style="color:#7d8896;">Unsubscribe</a> or manage preferences in Settings.
+              <td style="background:#f5f5f5;padding:20px 32px;font-size:12px;color:#8a8a8a;">
+                You're receiving this because you're subscribed to the SILA Intelligence daily brief.
+                <a href="${unsubscribeUrl}" style="color:#8a8a8a;">Unsubscribe</a> or manage preferences in Settings.
               </td>
             </tr>
           </table>
@@ -114,7 +114,7 @@ export async function buildDailyBrief(user: SessionUser): Promise<DailyBriefResu
 </html>`;
 
   return {
-    subject: `Impact Intelligence — Egypt Business Brief, ${formatDate(new Date())}`,
+    subject: `SILA Intelligence — Egypt Business Brief, ${formatDate(new Date())}`,
     html,
     eventCount: feed.length,
   };

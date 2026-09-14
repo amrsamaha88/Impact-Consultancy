@@ -5,7 +5,7 @@ import { seedDemoContent } from "./seeds/demo-content";
 import { seedAdminUser } from "./seeds/admin-user";
 
 async function main() {
-  console.log("Seeding Impact Intelligence...\n");
+  console.log("Seeding SILA Intelligence...\n");
   await seedReferenceData(prisma);
   await seedAdminUser(prisma);
   await seedDemoContent(prisma);

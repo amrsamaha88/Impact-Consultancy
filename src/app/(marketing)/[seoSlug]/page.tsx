@@ -54,7 +54,7 @@ export default async function SeoPillarPage({
     "@type": "WebPage",
     name: page.metaTitle,
     description: page.metaDescription,
-    url: `https://impact-intelligence.example.com/${page.slug}`,
+    url: `https://sila-strategic.com/intelligence/${page.slug}`,
   };
 
   return (

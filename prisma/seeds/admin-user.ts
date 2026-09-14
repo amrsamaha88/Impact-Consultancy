@@ -7,7 +7,7 @@ import { hashPassword } from "../../src/lib/auth/password";
 /// environment (never a hardcoded production password) — see
 /// ENVIRONMENT_VARIABLES.md.
 export async function seedAdminUser(prisma: PrismaClient) {
-  const email = process.env.ADMIN_EMAIL ?? "admin@impact-intelligence.local";
+  const email = process.env.ADMIN_EMAIL ?? "admin@sila-strategic.com";
   const password = process.env.ADMIN_PASSWORD ?? "ChangeMe123!";
 
   const existing = await prisma.user.findUnique({ where: { email } });
@@ -17,7 +17,10 @@ export async function seedAdminUser(prisma: PrismaClient) {
   }
 
   const passwordHash = await hashPassword(password);
-  const executivePlan = await prisma.plan.findUnique({ where: { code: "EXECUTIVE" } });
+  // The FREE plan carries full enterprise-grade feature access for every
+  // account (see prisma/seeds/reference.ts) — there is no paid tier to
+  // assign the admin to.
+  const freePlan = await prisma.plan.findUnique({ where: { code: "FREE" } });
 
   await prisma.user.create({
     data: {
@@ -27,7 +30,7 @@ export async function seedAdminUser(prisma: PrismaClient) {
       emailVerifiedAt: new Date(),
       profile: {
         create: {
-          name: "Impact Intelligence Admin",
+          name: "SILA Intelligence Admin",
           jobTitle: "Platform Administrator",
           persona: "CORPORATE_EXECUTIVE",
         },
@@ -36,8 +39,8 @@ export async function seedAdminUser(prisma: PrismaClient) {
       emailSubscription: {
         create: { unsubscribeToken: crypto.randomBytes(24).toString("hex") },
       },
-      ...(executivePlan
-        ? { subscription: { create: { planId: executivePlan.id, status: "ACTIVE" } } }
+      ...(freePlan
+        ? { subscription: { create: { planId: freePlan.id, status: "ACTIVE" } } }
         : {}),
     },
   });

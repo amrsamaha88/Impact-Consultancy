@@ -21,7 +21,7 @@ export const SEO_PAGES: SeoPageDef[] = [
     eyebrow: "Egypt Business Intelligence",
     heading: "Business intelligence built around Egypt, not bolted onto a global feed",
     intro:
-      "Most business intelligence platforms treat Egypt as a paragraph inside a regional report. Impact Intelligence starts from the opposite direction: every story is analyzed for what it specifically means for Egypt — its economy, its government, its companies and its currency — before anything else.",
+      "Most business intelligence platforms treat Egypt as a paragraph inside a regional report. SILA Intelligence starts from the opposite direction: every story is analyzed for what it specifically means for Egypt — its economy, its government, its companies and its currency — before anything else.",
     bullets: [
       "One merged, source-attributed story per event — never duplicate headlines from 20 outlets",
       "An Egypt Impact Score (0-10) on every major development",
@@ -37,7 +37,7 @@ export const SEO_PAGES: SeoPageDef[] = [
     eyebrow: "Egypt Economy",
     heading: "Egypt's economy, tracked the way a CFO actually needs it",
     intro:
-      "Central Bank of Egypt rate decisions, IMF program reviews, fuel-subsidy reform, fiscal targets — Impact Intelligence tracks Egypt's macro story continuously and translates every development into what it means for financing costs, the currency and your balance sheet.",
+      "Central Bank of Egypt rate decisions, IMF program reviews, fuel-subsidy reform, fiscal targets — SILA Intelligence tracks Egypt's macro story continuously and translates every development into what it means for financing costs, the currency and your balance sheet.",
     bullets: [
       "CBE monetary policy decisions with plain-English impact analysis",
       "IMF program milestones and what they signal for investor sentiment",
@@ -54,7 +54,7 @@ export const SEO_PAGES: SeoPageDef[] = [
     eyebrow: "Egypt Markets",
     heading: "Markets intelligence that connects the dots back to Egypt",
     intro:
-      "A Fed rate signal, an OPEC+ decision, a Gulf sovereign fund's next move — global market events rarely stay global. Impact Intelligence tracks EGX, the pound and the commodities and rates that matter, and explains the Egypt angle on global market moves specifically.",
+      "A Fed rate signal, an OPEC+ decision, a Gulf sovereign fund's next move — global market events rarely stay global. SILA Intelligence tracks EGX, the pound and the commodities and rates that matter, and explains the Egypt angle on global market moves specifically.",
     bullets: [
       "EGX indices, USD/EGP and other FX pairs, and key commodities in one place",
       "Every data point labeled LIVE, DELAYED or DEMO — never fabricated prices",
@@ -71,7 +71,7 @@ export const SEO_PAGES: SeoPageDef[] = [
     eyebrow: "Egypt Companies",
     heading: "Company intelligence, not just company profiles",
     intro:
-      "Impact Intelligence tracks Egyptian listed companies and the multinationals with real Egypt operations, investments and partnerships — and connects every relevant news development straight to the company record, so you see exposure, not just a static factsheet.",
+      "SILA Intelligence tracks Egyptian listed companies and the multinationals with real Egypt operations, investments and partnerships — and connects every relevant news development straight to the company record, so you see exposure, not just a static factsheet.",
     bullets: [
       "EGX-listed companies and major multinationals with Egypt exposure",
       "Every event linked to the companies it actually affects",
@@ -87,7 +87,7 @@ export const SEO_PAGES: SeoPageDef[] = [
     eyebrow: "Egypt Investment",
     heading: "See investment opportunities in Egypt before they're consensus",
     intro:
-      "New licensing reform, sovereign fund capital flows, privatization and infrastructure tenders — Impact Intelligence's opportunities engine flags potential investment angles as they emerge, with the evidence, the urgency, and honest caveats about what's still unconfirmed.",
+      "New licensing reform, sovereign fund capital flows, privatization and infrastructure tenders — SILA Intelligence's opportunities engine flags potential investment angles as they emerge, with the evidence, the urgency, and honest caveats about what's still unconfirmed.",
     bullets: [
       "An opportunities feed sourced from government decisions, FDI signals and market gaps",
       "Every opportunity hedged and evidence-linked — never presented as guaranteed",
@@ -104,7 +104,7 @@ export const SEO_PAGES: SeoPageDef[] = [
     eyebrow: "Egypt Energy",
     heading: "Energy intelligence across oil, gas, LNG, power and renewables",
     intro:
-      "Egypt's energy story moves fast — LNG export capacity, renewable buildouts, fuel-pricing reform, and its position between being a gas importer and exporter. Impact Intelligence tracks the full energy value chain and what it means for industrial users, investors and the state budget.",
+      "Egypt's energy story moves fast — LNG export capacity, renewable buildouts, fuel-pricing reform, and its position between being a gas importer and exporter. SILA Intelligence tracks the full energy value chain and what it means for industrial users, investors and the state budget.",
     bullets: [
       "LNG, oil & gas, electricity and renewable-energy coverage in one feed",
       "Fuel-pricing mechanism tracking tied to Egypt's subsidy-reform program",
@@ -121,7 +121,7 @@ export const SEO_PAGES: SeoPageDef[] = [
     eyebrow: "Egypt Healthcare",
     heading: "Healthcare and pharma intelligence for Egypt's growing market",
     intro:
-      "From universal health insurance rollout to pharmaceutical manufacturing investment, Egypt's healthcare sector is in active transformation. Impact Intelligence tracks the regulatory and investment signals that matter to healthcare operators, investors and multinational pharma.",
+      "From universal health insurance rollout to pharmaceutical manufacturing investment, Egypt's healthcare sector is in active transformation. SILA Intelligence tracks the regulatory and investment signals that matter to healthcare operators, investors and multinational pharma.",
     bullets: [
       "Regulatory tracking for healthcare and pharmaceutical policy",
       "Investment and market-entry signals for healthcare operators",
@@ -138,7 +138,7 @@ export const SEO_PAGES: SeoPageDef[] = [
     eyebrow: "Egypt Real Estate",
     heading: "Real estate and construction intelligence, from financing to megaprojects",
     intro:
-      "Egypt's real estate sector spans the New Administrative Capital buildout, coastal development and a competitive listed-developer landscape — all sensitive to financing costs. Impact Intelligence tracks major project announcements alongside the monetary-policy backdrop that shapes developer economics.",
+      "Egypt's real estate sector spans the New Administrative Capital buildout, coastal development and a competitive listed-developer landscape — all sensitive to financing costs. SILA Intelligence tracks major project announcements alongside the monetary-policy backdrop that shapes developer economics.",
     bullets: [
       "Major development announcements from listed and private developers",
       "Financing-cost context from CBE policy tied directly to real-estate impact",

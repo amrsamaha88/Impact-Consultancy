@@ -116,7 +116,7 @@ export function AskChat({ initialHistory }: { initialHistory: ChatMessage[] }) {
               <Sparkles className="mx-auto h-8 w-8 text-gold-500" />
               <p className="mt-3 text-text-secondary">
                 Ask anything about Egypt&apos;s economy, markets, companies or government — answers
-                are grounded in Impact Intelligence&apos;s own published stories, with citations.
+                are grounded in SILA Intelligence&apos;s own published stories, with citations.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {SUGGESTIONS.map((s) => (

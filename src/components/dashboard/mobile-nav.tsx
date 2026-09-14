@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { DASHBOARD_NAV } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { SilaLogo } from "@/components/brand/sila-logo";
 
 export function MobileNav({ isAdmin }: { isAdmin: boolean }) {
   const [open, setOpen] = useState(false);
@@ -23,9 +24,7 @@ export function MobileNav({ isAdmin }: { isAdmin: boolean }) {
       {open ? (
         <div className="fixed inset-0 z-50 bg-ink-950 text-text-inverse">
           <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
-            <span className="font-display text-lg font-semibold">
-              Impact <span className="text-gold-400">Intelligence</span>
-            </span>
+            <SilaLogo />
             <button
               onClick={() => setOpen(false)}
               aria-label="Close menu"

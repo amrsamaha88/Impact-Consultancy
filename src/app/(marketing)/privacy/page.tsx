@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Impact Intelligence collects, uses and protects your data.",
+  description: "How SILA Intelligence collects, uses and protects your data.",
 };
 
 export default function PrivacyPage() {
@@ -72,8 +72,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-semibold text-text-primary">8. Contact</h2>
           <p className="mt-2">
-            Impact Intelligence, a product of Impact Business Consulting. 93 Messadk St, Dokki,
-            Giza, Egypt. Email: info@theimpactengage.com
+            SILA Intelligence, a product of SILA for Strategic Communication &amp; Public Affairs.
+            93 Messadek St, Al Doki, El Giza, Egypt. Email: info@sila-strategic.com
           </p>
         </section>
       </div>

@@ -11,7 +11,7 @@ let cachedProvider: EmailProvider | null = null;
 export function getEmailProvider(): EmailProvider {
   if (cachedProvider) return cachedProvider;
   const apiKey = process.env.EMAIL_PROVIDER_API_KEY;
-  const from = process.env.EMAIL_FROM_ADDRESS ?? "Impact Intelligence <brief@impact-intelligence.example>";
+  const from = process.env.EMAIL_FROM_ADDRESS ?? "SILA Intelligence <brief@sila-strategic.com>";
   cachedProvider = apiKey ? new ResendProvider(apiKey, from) : new ConsoleEmailProvider();
   return cachedProvider;
 }

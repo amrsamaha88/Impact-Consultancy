@@ -39,7 +39,7 @@ export function LoginForm({ next }: { next?: string }) {
         {pending ? "Signing in…" : "Sign in"}
       </Button>
       <p className="text-center text-sm text-text-secondary">
-        New to Impact Intelligence?{" "}
+        New to SILA Intelligence?{" "}
         <Link href="/register" className="font-medium text-gold-600 hover:underline">
           Create an account
         </Link>

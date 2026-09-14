@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms governing use of Impact Intelligence.",
+  description: "Terms governing use of SILA Intelligence.",
 };
 
 export default function TermsPage() {
@@ -15,7 +15,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-semibold text-text-primary">1. The service</h2>
           <p className="mt-2">
-            Impact Intelligence is an AI-assisted business, economic and political intelligence
+            SILA Intelligence is an AI-assisted business, economic and political intelligence
             platform focused on Egypt. It surfaces publicly available information, AI-generated
             analysis, and editorial commentary. It is a research and awareness tool, not
             investment, legal or tax advice.
@@ -38,11 +38,10 @@ export default function TermsPage() {
           </p>
         </section>
         <section>
-          <h2 className="text-lg font-semibold text-text-primary">4. Subscriptions & billing</h2>
+          <h2 className="text-lg font-semibold text-text-primary">4. Cost</h2>
           <p className="mt-2">
-            Paid plans renew automatically until canceled. You can upgrade, downgrade or cancel at
-            any time from Settings; changes take effect per the timing shown at checkout. Prices
-            are subject to change with notice.
+            SILA Intelligence is free to use, with full access to every feature. No payment
+            details are required to create or keep an account.
           </p>
         </section>
         <section>
@@ -70,8 +69,8 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-semibold text-text-primary">8. Contact</h2>
           <p className="mt-2">
-            Impact Intelligence, a product of Impact Business Consulting. 93 Messadk St, Dokki,
-            Giza, Egypt. Email: info@theimpactengage.com
+            SILA Intelligence, a product of SILA for Strategic Communication &amp; Public Affairs.
+            93 Messadek St, Al Doki, El Giza, Egypt. Email: info@sila-strategic.com
           </p>
         </section>
       </div>

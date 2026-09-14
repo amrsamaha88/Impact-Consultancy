@@ -1,4 +1,4 @@
-# Impact Intelligence — Build Progress
+# SILA Intelligence — Build Progress
 
 Started: 2026-09-14
 Branch: `claude/impact-intelligence-platform-ccsown`
@@ -12,7 +12,7 @@ The repo contained only text dumps of an existing Flask marketing site for
 "Impact Business Consulting" (Amr Samaha, Khaled Sweilem, Haitham Gamal —
 93 Messadk St, Dokki; navy/red/slate brand palette). No app code, no
 package.json, no framework. Preserved as reference under `legacy-site/`
-(brand colors + company facts reused for Impact Intelligence's identity).
+(brand colors + company facts reused for SILA Intelligence's identity).
 Repo initialized fresh per instructions.
 
 ## Build checklist — all items below were implemented AND verified live
@@ -129,3 +129,41 @@ Repo initialized fresh per instructions.
   commit) → full documentation set → production build + full smoke test
   (zero errors). Committed and pushed to
   `claude/impact-intelligence-platform-ccsown` throughout.
+
+- 2026-09-14 (rebrand pass): user asked for the product to be renamed "SILA
+  Intelligence", restyled in the real company's (SILA for Strategic
+  Communication & Public Affairs) brand identity, and made completely free
+  while still presenting full enterprise-level access. Delivered:
+  - **Visual identity**: `globals.css` color tokens rewritten to SILA's real
+    palette (Black `#1A1A1A`, Deep Black `#0D0D0D`, Gold `#B8860B`, Bright
+    Gold `#C9A227`, Light Gold `#D4AF37`, Off White `#F5F5F5`); typography
+    switched from Inter/Source Serif to Carlito/Caladea (Google's open,
+    metric-compatible substitutes for SILA's real Calibri/Cambria, which are
+    Microsoft-proprietary and can't be shipped as web fonts). Risk/opportunity
+    red/green indicators were deliberately kept as narrow functional
+    exceptions to SILA's "never red/green" rule — flagged for the user to
+    confirm, not silently decided.
+  - **Logo**: new shared `SilaLogo` component (text-based wordmark, per
+    brand.md's own documented fallback — no logo image asset was supplied)
+    wired into every header/sidebar/footer/email/auth surface, replacing the
+    old ad-hoc markup.
+  - **Rename**: "Impact Intelligence" → "SILA Intelligence" across every
+    `.ts`/`.tsx` source file, the email template, `package.json`, seed data,
+    prompts, docs and `.env.example`; legal-page contact block corrected to
+    SILA's real address/company name/email; branch-name references and the
+    legacy site's historical description of the old company were
+    deliberately left untouched (accurate history, not branding).
+  - **Free/enterprise-tier rework**: the `FREE` plan now carries the full
+    enterprise feature set (unlimited Ask Impact AI, unlimited
+    watchlist/alerts, opportunities & risk radar, custom research reports,
+    priority alerts) and is the only active plan; PRO/EXECUTIVE/ENTERPRISE
+    rows and the Stripe checkout code path are kept in place but marked
+    `isActive:false` — dormant, not deleted, in case a paid tier returns
+    later. Pricing page, settings subscription card, marketing homepage CTA
+    and terms copy rewritten to match ("free, full stop", no upsell).
+  - Verified: `tsc --noEmit` and `eslint` clean, `db:seed` re-run
+    successfully against the updated plan data, all 65 vitest tests passing,
+    a full production `npm run build` (48 routes) with zero errors, and a
+    Playwright visual QA pass (marketing homepage, pricing, login, dashboard,
+    settings, admin panel, mobile viewport) confirming the new SILA identity
+    renders correctly end-to-end.
