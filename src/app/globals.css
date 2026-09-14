@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Impact Intelligence design tokens.
+ * Palette is a deliberate evolution of the existing Impact Business
+ * Consulting brand (navy #1a365d / slate #2d3748 / red #e53e3e — see
+ * legacy-site/style.css) toward a premium financial-terminal aesthetic:
+ * ink navy for chrome, warm paper for reading surfaces, and a single
+ * restrained gold accent standing in for "Impact". Red and green are
+ * reserved exclusively for risk/opportunity signal — never decoration.
+ */
+:root {
+  --ink-950: #0a1120;
+  --ink-900: #0f1b30;
+  --navy-900: #12213c;
+  --navy-800: #16305a;
+  --navy-700: #1e3f6e;
+  --navy-600: #2c5384;
+
+  --paper: #f6f7f9;
+  --paper-raised: #ffffff;
+  --border: #e3e7ee;
+  --border-strong: #cbd2df;
+
+  --text-primary: #0f1729;
+  --text-secondary: #4b5768;
+  --text-muted: #7d8896;
+  --text-inverse: #eef1f6;
+  --text-inverse-muted: #9fb0c9;
+
+  --gold-600: #9c6c1f;
+  --gold-500: #b8862e;
+  --gold-400: #d0a24e;
+  --gold-100: #f6ecd9;
+
+  --risk-700: #7a1f19;
+  --risk-600: #b3261e;
+  --risk-100: #fbe7e5;
+
+  --opp-700: #0d5c44;
+  --opp-600: #12795a;
+  --opp-100: #e2f3ec;
+
+  --info-600: #2563a8;
+  --info-100: #e5eef8;
+
+  --background: var(--paper);
+  --foreground: var(--text-primary);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+  --color-text-inverse-muted: var(--text-inverse-muted);
+
+  --color-gold-600: var(--gold-600);
+  --color-gold-500: var(--gold-500);
+  --color-gold-400: var(--gold-400);
+  --color-gold-100: var(--gold-100);
+
+  --color-risk-700: var(--risk-700);
+  --color-risk-600: var(--risk-600);
+  --color-risk-100: var(--risk-100);
+
+  --color-opp-700: var(--opp-700);
+  --color-opp-600: var(--opp-600);
+  --color-opp-100: var(--opp-100);
+
+  --color-info-600: var(--info-600);
+  --color-info-100: var(--info-100);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-source-serif);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+  }
+}
