@@ -64,7 +64,12 @@ export async function buildDailyBrief(user: SessionUser): Promise<DailyBriefResu
   const government = feed.filter((e) => e.isGovernmentRelated).slice(0, 5);
   const markets = feed.filter((e) => e.isMarketRelated).slice(0, 5);
 
-  const name = (user as unknown as { profile?: { name?: string } }).profile?.name ?? "there";
+  const name = user.profile?.name ?? "there";
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const emailSub = await prisma.emailSubscription.findUnique({ where: { userId: user.id } });
+  const unsubscribeUrl = emailSub
+    ? `${appUrl}/api/email/unsubscribe?token=${emailSub.unsubscribeToken}`
+    : `${appUrl}/dashboard/settings`;
 
   const html = `<!doctype html>
 <html>
@@ -98,7 +103,7 @@ export async function buildDailyBrief(user: SessionUser): Promise<DailyBriefResu
             <tr>
               <td style="background:#f6f7f9;padding:20px 32px;font-size:12px;color:#7d8896;">
                 You're receiving this because you're subscribed to the Impact Intelligence daily brief.
-                Manage preferences in Settings.
+                <a href="${unsubscribeUrl}" style="color:#7d8896;">Unsubscribe</a> or manage preferences in Settings.
               </td>
             </tr>
           </table>

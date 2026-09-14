@@ -4,6 +4,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getOptionalUser } from "@/lib/auth/guards";
+import { CheckoutButton } from "@/components/marketing/checkout-button";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -11,10 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default async function PricingPage() {
-  const plans = await prisma.plan.findMany({
-    where: { isActive: true },
-    orderBy: { sortOrder: "asc" },
-  });
+  const [plans, user] = await Promise.all([
+    prisma.plan.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" } }),
+    getOptionalUser(),
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -69,13 +71,17 @@ export default async function PricingPage() {
                     </li>
                   ))}
                 </ul>
-                <ButtonLink
-                  href="/register"
-                  variant={featured ? "primary" : "secondary"}
-                  className="mt-6 w-full"
-                >
-                  {plan.code === "ENTERPRISE" ? "Talk to us" : "Get started"}
-                </ButtonLink>
+                {user && plan.code !== "FREE" && plan.code !== "ENTERPRISE" ? (
+                  <CheckoutButton planCode={plan.code} featured={featured} />
+                ) : (
+                  <ButtonLink
+                    href={plan.code === "ENTERPRISE" ? "/dashboard/settings" : "/register"}
+                    variant={featured ? "primary" : "secondary"}
+                    className="mt-6 w-full"
+                  >
+                    {plan.code === "ENTERPRISE" ? "Talk to us" : "Get started"}
+                  </ButtonLink>
+                )}
               </CardContent>
             </Card>
           );
