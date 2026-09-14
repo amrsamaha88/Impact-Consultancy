@@ -24,7 +24,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-semibold text-text-primary">2. Not investment advice</h2>
           <p className="mt-2">
-            Opportunity and risk assessments, impact scores, and "what happens next" scenarios are
+            Opportunity and risk assessments, impact scores, and &quot;what happens next&quot; scenarios are
             AI-assisted analysis, clearly labeled as such, and are never guarantees of future
             events or investment outcomes. Always do your own due diligence before making business
             or investment decisions.
@@ -33,7 +33,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-semibold text-text-primary">3. Accounts</h2>
           <p className="mt-2">
-            You're responsible for keeping your login credentials confidential and for activity
+            You&apos;re responsible for keeping your login credentials confidential and for activity
             under your account. Notify us immediately of any unauthorized use.
           </p>
         </section>
@@ -48,7 +48,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-semibold text-text-primary">5. Acceptable use</h2>
           <p className="mt-2">
-            Don't scrape, resell, or redistribute the platform's content or attempt to circumvent
+            Don&apos;t scrape, resell, or redistribute the platform&apos;s content or attempt to circumvent
             rate limits, authentication, or subscription tiers.
           </p>
         </section>

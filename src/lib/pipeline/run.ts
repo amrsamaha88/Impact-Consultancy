@@ -5,6 +5,7 @@ import { clusterNewsItems } from "./dedupe";
 import { analyzeCluster, type NewsItemWithSource } from "./analyze";
 import { runQualityGate } from "./qualityGate";
 import { publishEvent } from "./publish";
+import { evaluateAlertsForEvent } from "./alerts";
 
 export interface PipelineRunSummary {
   sourcesChecked: number;
@@ -13,6 +14,7 @@ export interface PipelineRunSummary {
   eventsPublished: number;
   eventsQueuedForReview: number;
   analysisFailures: number;
+  alertsDelivered: number;
   errors: string[];
 }
 
@@ -41,6 +43,7 @@ export async function runPipeline(options: RunPipelineOptions = {}): Promise<Pip
     eventsPublished: 0,
     eventsQueuedForReview: 0,
     analysisFailures: 0,
+    alertsDelivered: 0,
     errors: [],
   };
 
@@ -82,10 +85,23 @@ export async function runPipeline(options: RunPipelineOptions = {}): Promise<Pip
       }
 
       const gate = runQualityGate(cluster, outcome.result);
-      await publishEvent({ cluster, analysis: outcome.result, gate, isDemo: options.isDemo });
+      const { intelligenceEventId } = await publishEvent({
+        cluster,
+        analysis: outcome.result,
+        gate,
+        isDemo: options.isDemo,
+      });
 
-      if (gate.status === "PUBLISHED") summary.eventsPublished++;
-      else summary.eventsQueuedForReview++;
+      if (gate.status === "PUBLISHED") {
+        summary.eventsPublished++;
+        summary.alertsDelivered += await evaluateAlertsForEvent({
+          intelligenceEventId,
+          cluster,
+          analysis: outcome.result,
+        });
+      } else {
+        summary.eventsQueuedForReview++;
+      }
     } catch (error) {
       summary.analysisFailures++;
       summary.errors.push(error instanceof Error ? error.message : String(error));

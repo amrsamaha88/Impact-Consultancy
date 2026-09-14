@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           <p className="mt-2">
             We use your profile to personalize your intelligence feed, dashboard and daily email
             brief, to operate Ask Impact AI, to manage your subscription and billing, and to send
-            you alerts you've explicitly configured. We do not sell your personal data.
+            you alerts you&apos;ve explicitly configured. We do not sell your personal data.
           </p>
         </section>
         <section>
@@ -57,9 +57,9 @@ export default function PrivacyPage() {
           <h2 className="text-lg font-semibold text-text-primary">6. Third-party processors</h2>
           <p className="mt-2">
             We use infrastructure and service providers (database hosting, email delivery, payment
-            processing, and Anthropic's Claude API for AI analysis) strictly to operate the
+            processing, and Anthropic&apos;s Claude API for AI analysis) strictly to operate the
             product. Content you send to Ask Impact AI is processed to generate your answer and is
-            not used to train third-party models beyond each provider's standard API terms.
+            not used to train third-party models beyond each provider&apos;s standard API terms.
           </p>
         </section>
         <section>
