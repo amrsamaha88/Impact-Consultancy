@@ -80,8 +80,13 @@ export async function buildDailyBrief(user: SessionUser): Promise<DailyBriefResu
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;">
             <tr>
               <td style="background:#0d0d0d;padding:28px 32px;">
-                <div style="font-size:20px;font-weight:700;color:#c9a227;">SILA <span style="color:#ffffff;font-weight:400;">Intelligence</span></div>
-                <div style="font-size:13px;color:#b3b3b3;margin-top:4px;">Egypt Business Brief — ${formatDate(new Date())}</div>
+                <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+                  <td style="vertical-align:middle;">
+                    <img src="${appUrl}/brand/sila-logo-mark.png" width="98" height="67" alt="SILA" style="display:block;">
+                  </td>
+                  <td style="vertical-align:middle;padding-left:8px;font-size:20px;font-weight:400;color:#ffffff;">Intelligence</td>
+                </tr></table>
+                <div style="font-size:13px;color:#b3b3b3;margin-top:8px;">Egypt Business Brief — ${formatDate(new Date())}</div>
               </td>
             </tr>
             <tr>

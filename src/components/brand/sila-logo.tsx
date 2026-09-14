@@ -1,72 +1,71 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/// SILA's brand guide documents this exact text-rendered fallback for
-/// when a real logo file isn't available in the build environment
-/// (none was supplied here) — see references/brand.md's "Rendering the
-/// Logo in Code (text-based fallback)". Swap this for an <Image> of the
-/// real SILA mark the moment one is provided; every call site below
-/// only needs this one component to change.
-///
-/// "SILA" must always render in full caps per SILA's own brand rule
-/// ("it's 'SILA', not 'Sila'").
+// The real SILA wordmark, supplied by SILA for Strategic Communication &
+// Public Affairs and cropped in two ways for different placements — see
+// public/brand/sila-logo-*.png (generated once from the source file, not
+// regenerated at build time). The mark is a single gold ink on a
+// transparent background, so it renders correctly as-is on both SILA's
+// dark (Black/Deep Black) and light (Off White) surfaces — no inversion
+// or backing chip needed.
+//
+// "SILA" always renders in full caps per SILA's own brand rule ("it's
+// 'SILA', not 'Sila'") — that's baked into the logo image itself, so
+// nothing here needs to enforce it separately.
+
+/// public/brand/sila-logo-mark.png — infinity mark + "SILA" + Arabic
+/// name only (no tagline). Intrinsic 169x115.
+const MARK_RATIO = 169 / 115;
+/// public/brand/sila-logo-full.png — the complete lockup, including the
+/// English/Arabic tagline line. Intrinsic 297x170.
+const FULL_RATIO = 297 / 170;
+
+const HEIGHTS = { sm: 24, md: 34, lg: 56 } as const;
+
 export function SilaLogo({
-  product = "Intelligence",
   size = "md",
+  variant = "mark",
+  product = "Intelligence",
   tone = "dark",
-  withArabic = false,
-  withTagline = false,
   className,
 }: {
-  /// The product name shown after the SILA mark. Pass null for the bare
-  /// corporate mark with no product suffix.
-  product?: string | null;
   size?: "sm" | "md" | "lg";
-  /// Which background this sits on — "dark" (SILA Black/Deep Black
-  /// chrome, the common case) or "light" (a white/off-white surface).
+  /// "mark" — icon + SILA + Arabic name, for compact nav/sidebar use
+  /// (paired with a `product` text suffix). "full" — the complete
+  /// lockup including the tagline, for hero placements (auth page,
+  /// footer) that have room to breathe.
+  variant?: "mark" | "full";
+  /// Product name shown after the mark. Pass null for the bare mark.
+  /// Ignored when variant="full" — the tagline baked into that image
+  /// already carries the corporate identity.
+  product?: string | null;
+  /// Which background this sits on — only affects the `product` text
+  /// color; the logo image itself is unaffected (see above).
   tone?: "dark" | "light";
-  withArabic?: boolean;
-  withTagline?: boolean;
   className?: string;
 }) {
-  const sizes = {
-    sm: "text-base",
-    md: "text-lg",
-    lg: "text-2xl",
-  } as const;
+  const isFull = variant === "full";
+  const height = HEIGHTS[size];
+  const width = Math.round(height * (isFull ? FULL_RATIO : MARK_RATIO));
 
   return (
-    <span className={cn("inline-flex flex-col", className)}>
-      <span className={cn("font-display font-bold tracking-tight", sizes[size])}>
-        <span className={tone === "dark" ? "text-gold-500" : "text-gold-600"}>SILA</span>
-        {withArabic ? (
-          <span
-            className={cn("mx-1.5", tone === "dark" ? "text-gold-500" : "text-gold-600")}
-            lang="ar"
-            dir="rtl"
-          >
-            صِلَّة
-          </span>
-        ) : null}
-        {product ? (
-          <span
-            className={cn(
-              "font-normal",
-              tone === "dark" ? "text-text-inverse" : "text-text-primary"
-            )}
-          >
-            {" "}
-            {product}
-          </span>
-        ) : null}
-      </span>
-      {withTagline ? (
+    <span className={cn("inline-flex items-center gap-2", className)}>
+      <Image
+        src={isFull ? "/brand/sila-logo-full.png" : "/brand/sila-logo-mark.png"}
+        alt="SILA"
+        width={width}
+        height={height}
+        className="shrink-0"
+      />
+      {!isFull && product ? (
         <span
           className={cn(
-            "mt-0.5 text-[11px] font-semibold italic tracking-wide",
-            tone === "dark" ? "text-gold-400" : "text-gold-600"
+            "font-display font-semibold tracking-tight",
+            size === "lg" ? "text-2xl" : size === "sm" ? "text-base" : "text-lg",
+            tone === "dark" ? "text-text-inverse" : "text-text-primary"
           )}
         >
-          Strategic Communication &amp; Public Affairs
+          {product}
         </span>
       ) : null}
     </span>

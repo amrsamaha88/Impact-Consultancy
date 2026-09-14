@@ -37,7 +37,7 @@ export function MarketingFooter() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link href="/">
-              <SilaLogo withArabic />
+              <SilaLogo variant="full" size="lg" />
             </Link>
             <p className="mt-3 max-w-xs text-sm">
               Free, enterprise-grade AI business, economic and political intelligence
