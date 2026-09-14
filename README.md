@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Impact Intelligence
 
-## Getting Started
+> Know what happened. Understand why it matters. See what's coming next.
 
-First, run the development server:
+AI-powered business, economic and political intelligence platform focused
+on Egypt — built for entrepreneurs, CEOs, CFOs, investors, bankers,
+consultants and government officials. For every important development, the
+platform doesn't just report what happened: it explains why it matters, what
+it means for Egypt, who's affected, whether it's a risk or an opportunity,
+and what to watch next — with an Egypt Impact Score (0–10) on every major
+story and full source attribution.
+
+This is a real, running product: Next.js 16 App Router, PostgreSQL/Prisma,
+a Claude-powered intelligence pipeline, an admin review panel, Ask Impact
+AI (a RAG chat over the platform's own published intelligence), watchlists
+and alerts, daily email briefs, and Stripe subscription billing.
+
+**Companion docs** — read these for the areas they cover:
+
+| Doc | Covers |
+|---|---|
+| [ARCHITECTURE.md](./ARCHITECTURE.md) | Tech stack, app structure, key design decisions |
+| [DATABASE.md](./DATABASE.md) | Data model, relationships, migration workflow |
+| [AI_PIPELINE.md](./AI_PIPELINE.md) | How intelligence gets from raw sources to a published, scored story |
+| [SOURCE_MANAGEMENT.md](./SOURCE_MANAGEMENT.md) | Source credibility model, adding real sources/connectors |
+| [DEPLOYMENT.md](./DEPLOYMENT.md) | Deploying, cron setup, embedding into an existing site |
+| [SECURITY.md](./SECURITY.md) | Auth, session, rate limiting, RBAC, known limitations |
+| [ENVIRONMENT_VARIABLES.md](./ENVIRONMENT_VARIABLES.md) | Every env var, what it does, where it's used |
+| [ROADMAP.md](./ROADMAP.md) | Phase 1/2/3 scope and what's genuinely done vs. stubbed |
+| [PROGRESS.md](./PROGRESS.md) | Running build log for this implementation |
+
+## Quick start
+
+### 1. Prerequisites
+
+- Node.js 22+
+- PostgreSQL 16+ (local, Docker, or hosted)
+
+### 2. Install and configure
+
+```bash
+npm install
+cp .env.example .env
+# edit .env — at minimum set DATABASE_URL to a real Postgres connection string
+```
+
+### 3. Create the database schema and seed data
+
+```bash
+npm run db:migrate   # creates tables from prisma/schema.prisma
+npm run db:seed      # reference data (countries/industries/plans) + an
+                      # admin account + a labeled demo intelligence dataset
+```
+
+The seed prints the admin login (default `admin@impact-intelligence.local`
+/ `ChangeMe123!` unless you set `ADMIN_EMAIL`/`ADMIN_PASSWORD` — see
+ENVIRONMENT_VARIABLES.md). **Change that password before deploying anywhere
+real.**
+
+### 4. Run it
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Register an account (or sign in as the seeded
+admin) to see the personalized dashboard; visit `/admin` as an admin to see
+the review queue, source directory and pipeline monitor.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Run the intelligence pipeline manually
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Without a live source feed, the demo dataset already includes published
+stories. To exercise the real pipeline (ingest → dedupe → AI analysis →
+quality gate → publish) against whatever sources are configured:
 
-## Learn More
+```bash
+npm run pipeline:run
+```
 
-To learn more about Next.js, take a look at the following resources:
+Or trigger it from the admin panel (`/admin/pipeline` → "Run pipeline
+now"). With no `ANTHROPIC_API_KEY` set, this uses a clearly-labeled mock AI
+provider that always routes output to admin review rather than
+auto-publishing — see AI_PIPELINE.md.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 6. Run the tests
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm test            # unit + integration tests (vitest) — needs a
+                     # separate impact_intelligence_test database, see
+                     # tests/README.md
+npm run test:e2e     # Playwright end-to-end core journey — needs the
+                     # dev server running against a seeded database
+```
 
-## Deploy on Vercel
+## Adding things
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **A real news/API source**: SOURCE_MANAGEMENT.md
+- **Companies, people, government institutions to track**: admin panel
+  (`/admin/companies`, `/admin/people`) or directly via Prisma/seed scripts
+  for bulk loads
+- **Users**: they self-register at `/register`; promote someone to admin
+  from `/admin/users`
+- **A Claude API key** (to move off the mock provider): set
+  `ANTHROPIC_API_KEY` — see ENVIRONMENT_VARIABLES.md and AI_PIPELINE.md
+- **Email delivery**: set `EMAIL_PROVIDER_API_KEY` (Resend) — see
+  ENVIRONMENT_VARIABLES.md
+- **Stripe billing**: set `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` and
+  attach Stripe price IDs to `Plan` rows — see DEPLOYMENT.md
+- **Market data**: no live feed is wired up (no licensed API key
+  available in development) — see SOURCE_MANAGEMENT.md and ROADMAP.md
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## What's real vs. what's demo
+
+Every intelligence event, company, person, source and market figure seeded
+into this build is either (a) genuine reference data (real institution and
+company names used as directory entries) or (b) clearly marked
+`isDemo: true` with a **"Demo data"** badge shown in the UI, and never
+presented as live. See `prisma/seeds/demo-content.ts` for exactly what's
+demo and why, and PROGRESS.md's "Known gaps" section for what's stubbed
+versus fully wired.
+
+## License
+
+Proprietary — Impact Intelligence, a product of Impact Business Consulting.
