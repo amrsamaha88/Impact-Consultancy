@@ -15,25 +15,26 @@ export function formatCompactNumber(value: number): string {
 }
 
 /** Format a date as "14 Sep 2026". */
+// Hand-rolled instead of Intl.DateTimeFormat's "short" month: ICU data
+// abbreviates September as "Sept" (not "Sep") under some locales/Node
+// builds (e.g. en-GB), which is inconsistent with the rest of the UI —
+// this guarantees the same three-letter form everywhere.
+const MONTH_ABBR = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
 export function formatDate(date: Date | string): string {
   const d = typeof date === "string" ? new Date(date) : date;
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(d);
+  return `${d.getDate()} ${MONTH_ABBR[d.getMonth()]} ${d.getFullYear()}`;
 }
 
 /** Format a date+time as "14 Sep 2026, 09:41". */
 export function formatDateTime(date: Date | string): string {
   const d = typeof date === "string" ? new Date(date) : date;
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(d);
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return `${formatDate(d)}, ${hh}:${mm}`;
 }
 
 /** "3 hours ago" style relative time. */

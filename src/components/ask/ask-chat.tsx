@@ -187,7 +187,7 @@ export function AskChat({ initialHistory }: { initialHistory: ChatMessage[] }) {
             placeholder="Ask Impact AI about Egypt..."
             className="resize-none"
           />
-          <Button type="submit" disabled={pending || !input.trim()}>
+          <Button type="submit" disabled={pending || !input.trim()} aria-label="Send question">
             <Send className="h-4 w-4" />
           </Button>
         </div>

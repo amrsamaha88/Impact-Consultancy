@@ -39,7 +39,11 @@ function tokenize(text: string): Set<string> {
       .toLowerCase()
       .replace(/[^a-z0-9؀-ۿ\s]/g, " ")
       .split(/\s+/)
-      .filter((t) => t.length > 2 && !STOPWORDS.has(t))
+      // Numbers (rates, percentages, dollar/EGP amounts, years) are kept
+      // even when short — a matching "27.25" is a strong same-event
+      // signal in financial/business news and short-word filtering would
+      // otherwise throw it away.
+      .filter((t) => (t.length > 2 || /^\d+$/.test(t)) && !STOPWORDS.has(t))
   );
 }
 
