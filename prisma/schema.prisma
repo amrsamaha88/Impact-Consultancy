@@ -1,0 +1,1052 @@
+// SILA Intelligence — data model.
+// See DATABASE.md for the full entity-relationship write-up and the
+// design tradeoffs called out inline below.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum Role {
+  USER
+  ADMIN
+}
+
+/// The initial personas from spec §3. OTHER covers anyone who doesn't fit.
+enum Persona {
+  ENTREPRENEUR
+  BUSINESS_OWNER
+  CEO
+  CFO
+  INVESTOR
+  BANKER
+  CONSULTANT
+  GOVERNMENT_OFFICIAL
+  MINISTER
+  CORPORATE_EXECUTIVE
+  LAWYER
+  JOURNALIST
+  RESEARCHER
+  OTHER
+}
+
+/// Source coverage regions from spec §6.
+enum Region {
+  EGYPT
+  GCC
+  AFRICA
+  EUROPE
+  UNITED_STATES
+  CANADA
+  LATIN_AMERICA
+  ASIA
+  CHINA
+  INDIA
+  RUSSIA_CIS
+  INTERNATIONAL_ORG
+  OTHER
+}
+
+/// Primary sources (government/company/regulator) outrank secondary
+/// (wire services, major press) which outrank tertiary (aggregators,
+/// commentary). See SOURCE_MANAGEMENT.md.
+enum SourceType {
+  PRIMARY
+  SECONDARY
+  TERTIARY
+}
+
+enum SourceKind {
+  PRESIDENCY
+  GOVERNMENT
+  MINISTRY
+  CENTRAL_BANK
+  REGULATOR
+  EXCHANGE
+  COMPANY
+  INTERNATIONAL_ORG
+  SOVEREIGN_FUND
+  NEWS_AGENCY
+  NEWSPAPER
+  BROADCASTER
+  RESEARCH
+  OTHER
+}
+
+enum IngestMethod {
+  RSS
+  API
+  MANUAL
+  LICENSED_FEED
+}
+
+enum NewsItemStatus {
+  RAW
+  LINKED
+  DUPLICATE
+  REJECTED
+}
+
+enum FetchStatus {
+  SUCCEEDED
+  FAILED
+  PARTIAL
+}
+
+enum EventStatus {
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+  ARCHIVED
+}
+
+/// Polymorphic discriminator for EventEntity / Watchlist links.
+enum EntityKind {
+  COMPANY
+  PERSON
+  ORGANIZATION
+  COUNTRY
+  INDUSTRY
+}
+
+enum RiskCategory {
+  POLITICAL
+  CURRENCY
+  INTEREST_RATE
+  COMMODITY
+  ENERGY
+  TRADE
+  SUPPLY_CHAIN
+  GEOPOLITICAL
+  REGULATORY
+  MARKET
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum OpportunityUrgency {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum ReviewStatus {
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+}
+
+enum MarketCategory {
+  INDEX
+  FX
+  COMMODITY
+  RATE
+  BOND
+}
+
+enum MarketDataMode {
+  LIVE
+  DELAYED
+  DEMO
+}
+
+enum WatchlistKind {
+  COMPANY
+  PERSON
+  INDUSTRY
+  COUNTRY
+}
+
+enum AlertRuleKind {
+  KEYWORD
+  COMPANY
+  PERSON
+  INDUSTRY
+  COUNTRY
+  COUNTRY_PAIR
+  MARKET_THRESHOLD
+}
+
+enum AlertPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum AlertChannel {
+  EMAIL
+  DASHBOARD
+  PUSH
+}
+
+enum ThresholdDirection {
+  ABOVE
+  BELOW
+}
+
+enum ReportType {
+  DAILY_BRIEF
+  CUSTOM
+  RESEARCH
+}
+
+enum EmailType {
+  DAILY_BRIEF
+  ALERT
+  WELCOME
+  PASSWORD_RESET
+}
+
+enum EmailStatus {
+  SENT
+  FAILED
+  SKIPPED
+}
+
+enum SubscriptionPlanCode {
+  FREE
+  PRO
+  EXECUTIVE
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  INCOMPLETE
+}
+
+enum AIRunKind {
+  SUMMARIZE
+  CLASSIFY
+  ENTITY_EXTRACTION
+  EGYPT_RELEVANCE
+  IMPACT_SCORING
+  OPPORTUNITY_DETECTION
+  RISK_DETECTION
+  TREND_DETECTION
+  PERSONALIZATION
+  REPORT_GENERATION
+  QUESTION_ANSWERING
+  RESEARCH
+  FACT_CHECK
+  SOURCE_COMPARISON
+  PIPELINE_ORCHESTRATION
+}
+
+enum AIRunStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+// ---------------------------------------------------------------------------
+// Identity & personalization
+// ---------------------------------------------------------------------------
+
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  passwordHash    String
+  role            Role      @default(USER)
+  isActive        Boolean   @default(true)
+  emailVerifiedAt DateTime?
+  lastLoginAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  profile            UserProfile?
+  preference         UserPreference?
+  industryInterests  UserIndustryInterest[]
+  countryInterests   UserCountryInterest[]
+  topicInterests     UserTopicInterest[]
+  watchlistItems     WatchlistItem[]
+  alertRules         AlertRule[]
+  reports            Report[]
+  emailSubscription  EmailSubscription?
+  emailLogs          EmailLog[]
+  sessions           Session[]
+  subscription       Subscription?
+  reviewedEvents     IntelligenceEvent[]    @relation("EventReviewer")
+  auditLogs          AuditLog[]
+  askImpactAiQueries AskQuery[]
+
+  @@index([role])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  userAgent String?
+  ipAddress String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model UserProfile {
+  id         String    @id @default(cuid())
+  userId     String    @unique
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  jobTitle   String?
+  persona    Persona?
+  company    String?
+  countryId  String?
+  country    Country?  @relation(fields: [countryId], references: [id])
+  industryId String?
+  industry   Industry? @relation(fields: [industryId], references: [id])
+  bio        String?
+  avatarUrl  String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model UserPreference {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  timezone  String   @default("Africa/Cairo")
+  language  String   @default("en")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model UserIndustryInterest {
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  industryId String
+  industry   Industry @relation(fields: [industryId], references: [id], onDelete: Cascade)
+  weight     Int      @default(1)
+  createdAt  DateTime @default(now())
+
+  @@id([userId, industryId])
+}
+
+model UserCountryInterest {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  countryId String
+  country   Country  @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  weight    Int      @default(1)
+  createdAt DateTime @default(now())
+
+  @@id([userId, countryId])
+}
+
+model UserTopicInterest {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic     String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, topic])
+}
+
+// ---------------------------------------------------------------------------
+// Reference data
+// ---------------------------------------------------------------------------
+
+model Country {
+  id     String @id @default(cuid())
+  code   String @unique // ISO 3166-1 alpha-2
+  name   String
+  region Region
+
+  profiles            UserProfile[]
+  countryInterests    UserCountryInterest[]
+  sources             Source[]
+  companies           Company[]
+  organizations       Organization[]
+  people              Person[]
+  watchlistItems      WatchlistItem[]
+  eventEntities       EventEntity[]
+  datelineEvents      IntelligenceEvent[]   @relation("EventDatelineCountry")
+  alertRulesPrimary   AlertRule[]           @relation("AlertCountry")
+  alertRulesSecondary AlertRule[]           @relation("AlertSecondaryCountry")
+  opportunityLinks    OpportunityCountry[]
+
+  @@index([region])
+}
+
+model Industry {
+  id       String     @id @default(cuid())
+  slug     String     @unique
+  name     String
+  parentId String?
+  parent   Industry?  @relation("IndustryToSub", fields: [parentId], references: [id])
+  children Industry[] @relation("IndustryToSub")
+
+  profiles          UserProfile[]
+  industryInterests UserIndustryInterest[]
+  companies         Company[]
+  people            Person[]
+  sources           Source[]
+  watchlistItems    WatchlistItem[]
+  eventEntities     EventEntity[]
+  primaryEvents     IntelligenceEvent[]    @relation("EventPrimaryIndustry")
+  alertRules        AlertRule[]
+  opportunityLinks  OpportunityIndustry[]
+  riskLinks         RiskIndustry[]
+  opportunities     Opportunity[]
+}
+
+/// Government/regulatory/international bodies (§6, §7). Admin-manageable —
+/// never hardcode an "incomplete ministry list" in application code.
+model Organization {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  kind        SourceKind
+  countryId   String?
+  country     Country?   @relation(fields: [countryId], references: [id])
+  description String?
+  website     String?
+  isMonitored Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  people        Person[]
+  sources       Source[]
+  eventEntities EventEntity[]
+}
+
+/// Company intelligence database (§8).
+model Company {
+  id                String     @id @default(cuid())
+  slug              String     @unique
+  name              String
+  ticker            String?
+  countryId         String?
+  country           Country?   @relation(fields: [countryId], references: [id])
+  industryId        String?
+  industry          Industry?  @relation(fields: [industryId], references: [id])
+  subIndustry       String?
+  market            String?
+  marketCapUsd      Decimal?   @db.Decimal(20, 2)
+  revenueUsd        Decimal?   @db.Decimal(20, 2)
+  ceoName           String?
+  chairmanName      String?
+  majorShareholders String?
+  /// { operations: string[], investments: string[], partnerships: string[],
+  ///   suppliers: string[], customers: string[], competitors: string[] }
+  egyptExposure     Json?
+  riskLevel         RiskLevel?
+  opportunityLevel  RiskLevel?
+  logoUrl           String?
+  website           String?
+  isMonitored       Boolean    @default(true)
+  isDemo            Boolean    @default(false)
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  people          Person[]
+  watchlistItems  WatchlistItem[]
+  eventEntities   EventEntity[]
+  alertRules      AlertRule[]
+  opportunityRefs OpportunityCompany[]
+  riskRefs        RiskCompany[]
+
+  @@index([countryId])
+  @@index([industryId])
+}
+
+/// People & Power (§9).
+model Person {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  name           String
+  position       String?
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+  companyId      String?
+  company        Company?      @relation(fields: [companyId], references: [id])
+  countryId      String?
+  country        Country?      @relation(fields: [countryId], references: [id])
+  industryId     String?
+  industry       Industry?     @relation(fields: [industryId], references: [id])
+  bio            String?
+  photoUrl       String?
+  isMonitored    Boolean       @default(true)
+  isDemo         Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  watchlistItems WatchlistItem[]
+  eventEntities  EventEntity[]
+  alertRules     AlertRule[]
+
+  @@index([countryId])
+}
+
+// ---------------------------------------------------------------------------
+// Source management (§4, §5, §6)
+// ---------------------------------------------------------------------------
+
+model Source {
+  id               String        @id @default(cuid())
+  name             String
+  sourceType       SourceType
+  kind             SourceKind
+  countryId        String?
+  country          Country?      @relation(fields: [countryId], references: [id])
+  industryId       String?
+  industry         Industry?     @relation(fields: [industryId], references: [id])
+  organizationId   String?
+  organization     Organization? @relation(fields: [organizationId], references: [id])
+  credibilityScore Int           @default(70) // 0-100
+  priority         Int           @default(100) // lower = higher priority
+  language         String        @default("en")
+  url              String
+  rssUrl           String?
+  apiEndpoint      String?
+  ingestMethod     IngestMethod  @default(MANUAL)
+  isActive         Boolean       @default(true)
+  lastCheckedAt    DateTime?
+  notes            String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  newsItems    NewsItem[]
+  fetchLogs    SourceFetchLog[]
+  eventSources EventSource[]
+
+  @@index([sourceType])
+  @@index([isActive])
+}
+
+/// Per-run ingestion audit trail for a Source (maps to spec's
+/// `source_events` table) — powers the admin "ingestion status / failed
+/// sources" view (§23).
+model SourceFetchLog {
+  id           String      @id @default(cuid())
+  sourceId     String
+  source       Source      @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  startedAt    DateTime    @default(now())
+  finishedAt   DateTime?
+  status       FetchStatus @default(SUCCEEDED)
+  itemsFound   Int         @default(0)
+  itemsNew     Int         @default(0)
+  errorMessage String?
+
+  @@index([sourceId])
+}
+
+/// A single raw item fetched from a Source, before clustering (spec's
+/// `news_items` table).
+model NewsItem {
+  id                  String             @id @default(cuid())
+  sourceId            String
+  source              Source             @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  title               String
+  url                 String
+  excerpt             String?
+  author              String?
+  publishedAt         DateTime?
+  fetchedAt           DateTime           @default(now())
+  language            String             @default("en")
+  rawHash             String // for near-duplicate detection within a source
+  status              NewsItemStatus     @default(RAW)
+  intelligenceEventId String?
+  intelligenceEvent   IntelligenceEvent? @relation(fields: [intelligenceEventId], references: [id])
+  eventSources        EventSource[]
+
+  @@unique([sourceId, url])
+  @@index([status])
+  @@index([rawHash])
+}
+
+// ---------------------------------------------------------------------------
+// Intelligence events — the core content unit (§10, §35, §36, §37, §38, §39)
+// ---------------------------------------------------------------------------
+
+model IntelligenceEvent {
+  id       String  @id @default(cuid())
+  slug     String  @unique
+  headline String
+  dek      String? // one-sentence subhead
+
+  // AI-generated analysis blocks — §37 structure. Populated by the
+  // pipeline; each is written to clearly separate FACT from ANALYSIS/
+  // INFERENCE/FORECAST per §12 (enforced by prompt, not by schema).
+  whatHappened    String?
+  whyItMatters    String?
+  egyptImpact     String?
+  businessImpact  String?
+  whoShouldCare   String?
+  opportunityNote String?
+  riskNote        String?
+  whatHappensNext String? // §39 — always AI-labeled as scenario, not fact
+  bottomLine      String? // §38 — the signature one-liner
+
+  eventDate   DateTime
+  publishedAt DateTime?
+  status      EventStatus @default(PENDING_REVIEW)
+
+  isEgyptRelated      Boolean   @default(true)
+  isGovernmentRelated Boolean   @default(false)
+  isMarketRelated     Boolean   @default(false)
+  datelineCountryId   String?
+  datelineCountry     Country?  @relation("EventDatelineCountry", fields: [datelineCountryId], references: [id])
+  primaryIndustryId   String?
+  primaryIndustry     Industry? @relation("EventPrimaryIndustry", fields: [primaryIndustryId], references: [id])
+  relevantPersonas    Persona[]
+
+  sourceCount        Int @default(0)
+  primarySourceCount Int @default(0)
+
+  /// Demo/seed content must always be labeled — never presented as live
+  /// intelligence. See §43.
+  isDemo Boolean @default(false)
+
+  reviewedByUserId String?
+  reviewedByUser   User?     @relation("EventReviewer", fields: [reviewedByUserId], references: [id])
+  reviewedAt       DateTime?
+  rejectionReason  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  newsItems       NewsItem[]
+  eventSources    EventSource[]
+  eventEntities   EventEntity[]
+  impactScore     ImpactScore?
+  opportunities   Opportunity[]
+  risks           Risk[]
+  alertDeliveries AlertDelivery[]
+  aiRuns          AIRun[]
+
+  @@index([status])
+  @@index([eventDate])
+  @@index([isEgyptRelated])
+  @@index([isGovernmentRelated])
+  @@index([isMarketRelated])
+}
+
+/// Join: which sources reported this event (spec's `event_sources`).
+/// Multiple publications reporting the same event merge into ONE
+/// IntelligenceEvent with N rows here rather than N duplicate stories.
+model EventSource {
+  id                  String            @id @default(cuid())
+  intelligenceEventId String
+  intelligenceEvent   IntelligenceEvent @relation(fields: [intelligenceEventId], references: [id], onDelete: Cascade)
+  sourceId            String
+  source              Source            @relation(fields: [sourceId], references: [id])
+  newsItemId          String?
+  newsItem            NewsItem?         @relation(fields: [newsItemId], references: [id])
+  url                 String
+  publishedAt         DateTime?
+  isPrimary           Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+
+  @@unique([intelligenceEventId, sourceId, url])
+}
+
+/// Join: which companies/people/organizations/countries/industries this
+/// event concerns (spec's `event_entities`).
+model EventEntity {
+  id                  String            @id @default(cuid())
+  intelligenceEventId String
+  intelligenceEvent   IntelligenceEvent @relation(fields: [intelligenceEventId], references: [id], onDelete: Cascade)
+  kind                EntityKind
+  companyId           String?
+  company             Company?          @relation(fields: [companyId], references: [id])
+  personId            String?
+  person              Person?           @relation(fields: [personId], references: [id])
+  organizationId      String?
+  organization        Organization?     @relation(fields: [organizationId], references: [id])
+  countryId           String?
+  country             Country?          @relation(fields: [countryId], references: [id])
+  industryId          String?
+  industry            Industry?         @relation(fields: [industryId], references: [id])
+  role                String? // e.g. "subject", "affected", "mentioned"
+  createdAt           DateTime          @default(now())
+
+  @@index([intelligenceEventId])
+  @@index([companyId])
+  @@index([personId])
+  @@index([organizationId])
+  @@index([countryId])
+  @@index([industryId])
+}
+
+/// Normalized AI scoring output (spec's `impact_scores`), 1:1 with the
+/// event it scores. Kept separate from IntelligenceEvent so scoring can
+/// be re-run/versioned independently of the editorial content.
+model ImpactScore {
+  id                  String            @id @default(cuid())
+  intelligenceEventId String            @unique
+  intelligenceEvent   IntelligenceEvent @relation(fields: [intelligenceEventId], references: [id], onDelete: Cascade)
+  egyptImpactScore    Int // 0-10, the headline "Egypt Impact Score"
+  economicImpact      Int
+  politicalImpact     Int
+  investmentImpact    Int
+  businessImpact      Int
+  marketImpact        Int
+  shortTermRelevance  Int
+  longTermRelevance   Int
+  opportunityScore    Int
+  riskScore           Int
+  confidence          Int // 0-100
+  methodology         String? // model/prompt-version used
+  createdAt           DateTime          @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Opportunities & risks (§18, §19)
+// ---------------------------------------------------------------------------
+
+model Opportunity {
+  id                             String             @id @default(cuid())
+  intelligenceEventId            String
+  intelligenceEvent              IntelligenceEvent  @relation(fields: [intelligenceEventId], references: [id], onDelete: Cascade)
+  title                          String
+  industryId                     String?
+  industry                       Industry?          @relation(fields: [industryId], references: [id])
+  whyNow                         String
+  potentialEgyptianBeneficiaries String
+  potentialInternationalPartners String?
+  potentialRisks                 String
+  urgency                        OpportunityUrgency @default(MEDIUM)
+  confidence                     Int                @default(50)
+  status                         ReviewStatus       @default(PENDING_REVIEW)
+  isDemo                         Boolean            @default(false)
+  createdAt                      DateTime           @default(now())
+  updatedAt                      DateTime           @updatedAt
+
+  countries OpportunityCountry[]
+  companies OpportunityCompany[]
+
+  @@index([status])
+  @@index([urgency])
+}
+
+model OpportunityCountry {
+  opportunityId String
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  countryId     String
+  country       Country     @relation(fields: [countryId], references: [id])
+
+  @@id([opportunityId, countryId])
+}
+
+model OpportunityIndustry {
+  opportunityId String
+  industryId    String
+  industry      Industry @relation(fields: [industryId], references: [id])
+
+  @@id([opportunityId, industryId])
+}
+
+model OpportunityCompany {
+  opportunityId String
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  companyId     String
+  company       Company     @relation(fields: [companyId], references: [id])
+
+  @@id([opportunityId, companyId])
+}
+
+model Risk {
+  id                  String            @id @default(cuid())
+  intelligenceEventId String
+  intelligenceEvent   IntelligenceEvent @relation(fields: [intelligenceEventId], references: [id], onDelete: Cascade)
+  title               String
+  category            RiskCategory
+  level               RiskLevel
+  probability         Int? // 0-100
+  potentialImpact     String
+  whyItMatters        String
+  whatToMonitorNext   String
+  status              ReviewStatus      @default(PENDING_REVIEW)
+  isDemo              Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  industries RiskIndustry[]
+  companies  RiskCompany[]
+
+  @@index([status])
+  @@index([category])
+  @@index([level])
+}
+
+model RiskIndustry {
+  riskId     String
+  risk       Risk     @relation(fields: [riskId], references: [id], onDelete: Cascade)
+  industryId String
+  industry   Industry @relation(fields: [industryId], references: [id])
+
+  @@id([riskId, industryId])
+}
+
+model RiskCompany {
+  riskId    String
+  risk      Risk    @relation(fields: [riskId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id])
+
+  @@id([riskId, companyId])
+}
+
+// ---------------------------------------------------------------------------
+// Markets (§20)
+// ---------------------------------------------------------------------------
+
+/// Latest-value snapshot per symbol. A full tick/time-series table is a
+/// Phase 3 addition once a licensed market-data feed is connected — see
+/// ROADMAP.md.
+model MarketData {
+  id         String         @id @default(cuid())
+  symbol     String         @unique
+  label      String
+  category   MarketCategory
+  value      Decimal?       @db.Decimal(20, 6)
+  changePct  Decimal?       @db.Decimal(10, 4)
+  unit       String?
+  mode       MarketDataMode @default(DEMO)
+  sourceName String?
+  asOf       DateTime
+  updatedAt  DateTime       @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Watchlists & alerts (§21, §22)
+// ---------------------------------------------------------------------------
+
+model WatchlistItem {
+  id         String        @id @default(cuid())
+  userId     String
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind       WatchlistKind
+  companyId  String?
+  company    Company?      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  personId   String?
+  person     Person?       @relation(fields: [personId], references: [id], onDelete: Cascade)
+  industryId String?
+  industry   Industry?     @relation(fields: [industryId], references: [id], onDelete: Cascade)
+  countryId  String?
+  country    Country?      @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  createdAt  DateTime      @default(now())
+
+  @@unique([userId, kind, companyId, personId, industryId, countryId])
+  @@index([userId])
+}
+
+model AlertRule {
+  id                 String              @id @default(cuid())
+  userId             String
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label              String
+  kind               AlertRuleKind
+  keyword            String?
+  companyId          String?
+  company            Company?            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  personId           String?
+  person             Person?             @relation(fields: [personId], references: [id], onDelete: Cascade)
+  industryId         String?
+  industry           Industry?           @relation(fields: [industryId], references: [id], onDelete: Cascade)
+  countryId          String?
+  country            Country?            @relation("AlertCountry", fields: [countryId], references: [id], onDelete: Cascade)
+  secondaryCountryId String?
+  secondaryCountry   Country?            @relation("AlertSecondaryCountry", fields: [secondaryCountryId], references: [id])
+  marketSymbol       String?
+  thresholdValue     Decimal?            @db.Decimal(20, 6)
+  thresholdDirection ThresholdDirection?
+  minPriority        AlertPriority       @default(LOW)
+  emailEnabled       Boolean             @default(true)
+  dashboardEnabled   Boolean             @default(true)
+  pushEnabled        Boolean             @default(false)
+  isActive           Boolean             @default(true)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  deliveries AlertDelivery[]
+
+  @@index([userId])
+  @@index([isActive])
+}
+
+model AlertDelivery {
+  id                  String             @id @default(cuid())
+  alertRuleId         String
+  alertRule           AlertRule          @relation(fields: [alertRuleId], references: [id], onDelete: Cascade)
+  intelligenceEventId String?
+  intelligenceEvent   IntelligenceEvent? @relation(fields: [intelligenceEventId], references: [id])
+  priority            AlertPriority
+  channel             AlertChannel
+  message             String
+  isRead              Boolean            @default(false)
+  deliveredAt         DateTime           @default(now())
+
+  @@index([alertRuleId])
+}
+
+// ---------------------------------------------------------------------------
+// Reports, email, Ask Impact AI (§14, §17)
+// ---------------------------------------------------------------------------
+
+model Report {
+  id          String     @id @default(cuid())
+  userId      String?
+  user        User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  type        ReportType @default(DAILY_BRIEF)
+  title       String
+  contentHtml String
+  periodStart DateTime?
+  periodEnd   DateTime?
+  generatedAt DateTime   @default(now())
+  createdAt   DateTime   @default(now())
+
+  @@index([userId])
+  @@index([type])
+}
+
+model EmailSubscription {
+  id                  String    @id @default(cuid())
+  userId              String    @unique
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isDailyBriefEnabled Boolean   @default(true)
+  isAlertEmailEnabled Boolean   @default(true)
+  sendHourUtc         Int       @default(5)
+  lastSentAt          DateTime?
+  unsubscribeToken    String    @unique
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model EmailLog {
+  id                String      @id @default(cuid())
+  userId            String
+  user              User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type              EmailType
+  subject           String
+  provider          String
+  providerMessageId String?
+  status            EmailStatus
+  openedAt          DateTime?
+  error             String?
+  sentAt            DateTime    @default(now())
+
+  @@index([userId])
+  @@index([type])
+}
+
+/// Every question asked to Ask Impact AI — for citations/audit and to
+/// avoid re-answering identical questions from scratch (§34 cost control).
+model AskQuery {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question      String
+  answer        String
+  citationsJson Json
+  confidence    Int?
+  aiRunId       String?  @unique
+  aiRun         AIRun?   @relation(fields: [aiRunId], references: [id])
+  createdAt     DateTime @default(now())
+
+  @@index([userId])
+}
+
+// ---------------------------------------------------------------------------
+// Subscriptions & billing (§29)
+// ---------------------------------------------------------------------------
+
+model Plan {
+  id                   String               @id @default(cuid())
+  code                 SubscriptionPlanCode @unique
+  name                 String
+  description          String
+  priceMonthlyUsd      Decimal?             @db.Decimal(10, 2)
+  priceAnnualUsd       Decimal?             @db.Decimal(10, 2)
+  stripePriceIdMonthly String?
+  stripePriceIdAnnual  String?
+  features             Json
+  isActive             Boolean              @default(true)
+  sortOrder            Int                  @default(0)
+
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id                   String             @id @default(cuid())
+  userId               String             @unique
+  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId               String
+  plan                 Plan               @relation(fields: [planId], references: [id])
+  status               SubscriptionStatus @default(TRIALING)
+  billingCycle         String             @default("monthly")
+  stripeCustomerId     String?
+  stripeSubscriptionId String?
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean            @default(false)
+  trialEndsAt          DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// AI cost/usage tracking & audit (§30, §34)
+// ---------------------------------------------------------------------------
+
+model AIRun {
+  id                         String             @id @default(cuid())
+  kind                       AIRunKind
+  provider                   String
+  model                      String
+  status                     AIRunStatus        @default(RUNNING)
+  inputTokens                Int?
+  outputTokens               Int?
+  costUsd                    Decimal?           @db.Decimal(10, 4)
+  latencyMs                  Int?
+  relatedIntelligenceEventId String?
+  relatedIntelligenceEvent   IntelligenceEvent? @relation(fields: [relatedIntelligenceEventId], references: [id])
+  errorMessage               String?
+  startedAt                  DateTime           @default(now())
+  finishedAt                 DateTime?
+
+  askQuery AskQuery?
+
+  @@index([kind])
+  @@index([status])
+  @@index([startedAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  actorLabel String? // for system/cron-initiated actions
+  action     String
+  targetType String?
+  targetId   String?
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}
